@@ -42,9 +42,25 @@ namespace Pasla.Controllers
             {
                 venue.CreatedAt = DateTime.Now;
                 venue.LastModifiedAt = DateTime.Now;
+                venue.IsActive = true; 
 
                 db.Venues.Add(venue);
+                db.SaveChanges(); // Get VenueID
+
+                // Audit Log
+                var log = new AuditLog 
+                {
+                    UserID = user.UserID,
+                    Action = "CreateVenue",
+                    TableName = "Venues",
+                    RecordID = venue.VenueID,
+                    Details = $"Created venue: {venue.VenueName}",
+                    IPAddress = Request.UserHostAddress,
+                    LogDate = DateTime.Now
+                };
+                db.AuditLogs.Add(log);
                 db.SaveChanges();
+
                 return RedirectToAction("Create", "Events"); // Redirect to Create Event after venue
             }
 

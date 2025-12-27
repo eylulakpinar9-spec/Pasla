@@ -1,132 +1,144 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment - Pasla Ticket System</title>
+    <title>Payment - Pasla</title>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap CSS -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/1055/1055666.png">
+
+    <link href="assets/css/style.css" rel="stylesheet">
     <style>
-        :root {
-            --primary: #6D28D9;
-            --secondary: #EC4899;
+        .credit-card {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 20px;
+            padding: 2rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
         }
 
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background-color: #f8f9fa;
-            color: #212529;
-            transition: background-color 0.3s, color 0.3s;
+        .credit-card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
         }
 
-        .navbar {
-            background: linear-gradient(135deg, var(--primary), #4C1D95);
-        }
-
-        .btn-primary {
-            background-color: var(--primary);
-            border-color: var(--primary);
-        }
-
-        /* Dark Mode Styles */
-        body.dark-mode {
-            background-color: #121212;
-            color: #e0e0e0;
-        }
-
-        body.dark-mode .card {
-            background-color: #1e1e1e;
-            color: #e0e0e0;
-        }
-
-        body.dark-mode .text-muted {
-            color: #b0b0b0 !important;
-        }
-
-        body.dark-mode .form-control {
-            background-color: #2d2d2d;
-            border-color: #444;
-            color: #e0e0e0;
-        }
-
-        body.dark-mode .btn-outline-secondary {
-            color: #b0b0b0;
-            border-color: #6c757d;
-        }
-
-        body.dark-mode .btn-outline-secondary:hover {
-            color: #fff;
-            background-color: #6c757d;
+        .chip {
+            width: 50px;
+            height: 40px;
+            background: linear-gradient(135deg, #e4b360, #fceeb5);
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            position: relative;
         }
     </style>
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index_logged_in.html"><i class="fa-solid fa-ticket"></i> Pasla</a>
-            <div class="collapse navbar-collapse">
+            <a class="navbar-brand fw-bold fs-4" href="index_logged_in.html" style="color: var(--primary) !important;">
+                <i class="fa-solid fa-ticket me-2"></i>Pasla
+            </a>
+            <div class="collapse navbar-collapse" id="navMain">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item"><a class="nav-link" href="index_logged_in.html">Events</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">My Tickets</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">My Tickets</a></li>
                 </ul>
                 <ul class="navbar-nav ms-auto align-items-center">
-                    <li class="nav-item">
+                    <li class="nav-item me-3">
                         <button class="btn btn-link nav-link" id="themeToggle" onclick="toggleTheme()">
                             <i class="fa-solid fa-moon"></i>
                         </button>
                     </li>
-                    <li class="nav-item"><a class="nav-link" href="profile.html"><i class="fa-solid fa-user"></i> My
-                            Profile</a></li>
-                    <li class="nav-item"><a class="nav-link" href="notifications.html"><i
-                                class="fa-solid fa-bell"></i></a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html"><i class="fa-solid fa-user me-1"></i>
+                            My Profile</a></li>
                     <li class="nav-item"><a class="nav-link" href="login.html">Logout</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <div class="container">
-        <div class="row justify-content-center mt-5">
-            <div class="col-md-5">
-                <div class="card shadow">
-                    <div class="card-header bg-success text-white">
-                        <h4 class="mb-0"><i class="fa-solid fa-credit-card"></i> Secure Payment</h4>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="glass-card">
+                    <div class="text-center mb-5">
+                        <div class="mb-3 d-inline-block rounded-circle p-3"
+                            style="background: rgba(139, 92, 246, 0.1);">
+                            <i class="fa-solid fa-shield-halved fa-2x text-accent"></i>
+                        </div>
+                        <h3 class="fw-bold mb-1">Secure Payment</h3>
+                        <p class="text-muted-custom">Complete your purchase safely.</p>
                     </div>
-                    <div class="card-body p-4">
-                        <div class="text-center mb-4">
-                            <h5 class="text-muted">Total Amount</h5>
-                            <h1 id="paymentAmount" class="text-primary">₺150.00</h1>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4 p-3 rounded-3"
+                        style="background: linear-gradient(to right, rgba(139, 92, 246, 0.1), transparent); border-left: 4px solid var(--primary);">
+                        <span class="text-muted-custom fw-bold text-uppercase small">Total Due</span>
+                        <span id="paymentAmount" class="h3 fw-bold text-accent mb-0">₺0.00</span>
+                    </div>
+
+                    <form onsubmit="processPayment(event)">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-uppercase text-muted-custom">Cardholder
+                                Name</label>
+                            <input type="text" class="form-control" required placeholder="Name on Card" />
                         </div>
 
-                        <form onsubmit="processPayment(event)">
-                            <div class="mb-3">
-                                <label class="form-label">Cardholder Name</label>
-                                <input type="text" class="form-control" required placeholder="John Doe" />
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-uppercase text-muted-custom">Card Number</label>
+                            <div class="input-group">
+                                <span class="input-group-text border-end-0"
+                                    style="background: var(--input-bg); border-color: var(--input-border);">
+                                    <i class="fa-brands fa-cc-mastercard text-muted-custom"></i>
+                                </span>
+                                <input type="text" class="form-control border-start-0 ps-0" required
+                                    placeholder="0000 0000 0000 0000" />
                             </div>
-                            <div class="mb-3">
-                                <label class="form-label">Card Number</label>
-                                <input type="text" class="form-control" required placeholder="0000 0000 0000 0000" />
-                            </div>
-                            <div class="row">
-                                <div class="col-6 mb-3">
-                                    <label class="form-label">Expiry Date</label>
-                                    <input type="text" class="form-control" required placeholder="MM/YY" />
-                                </div>
-                                <div class="col-6 mb-3">
-                                    <label class="form-label">CVV</label>
-                                    <input type="text" class="form-control" required placeholder="123" />
-                                </div>
-                            </div>
+                        </div>
 
-                            <hr>
-
-                            <div class="d-grid gap-2">
-                                <button type="submit" class="btn btn-primary btn-lg">Confirm Payment</button>
-                                <a href="details.html" class="btn btn-outline-secondary">Cancel</a>
+                        <div class="row">
+                            <div class="col-6 mb-4">
+                                <label class="form-label fw-bold small text-uppercase text-muted-custom">Expiry</label>
+                                <input type="text" class="form-control" required placeholder="MM/YY" />
                             </div>
-                        </form>
+                            <div class="col-6 mb-4">
+                                <label class="form-label fw-bold small text-uppercase text-muted-custom">CVV</label>
+                                <input type="text" class="form-control" required placeholder="123" />
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-glow btn-lg rounded-pill fw-bold py-3">
+                                <i class="fa-solid fa-lock me-2"></i> Pay Securely
+                            </button>
+                            <a href="index_logged_in.html" class="btn btn-link text-muted-custom text-decoration-none">
+                                Cancel Purchase
+                            </a>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <i class="fa-brands fa-cc-visa fa-2x text-muted-custom me-2"></i>
+                        <i class="fa-brands fa-cc-mastercard fa-2x text-muted-custom me-2"></i>
+                        <i class="fa-brands fa-cc-amex fa-2x text-muted-custom"></i>
                     </div>
                 </div>
             </div>
@@ -134,8 +146,9 @@
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
     <script>
-        // Load params
+        // Parse URL params
         const urlParams = new URLSearchParams(window.location.search);
         const price = urlParams.get('price');
 
@@ -146,54 +159,41 @@
         function processPayment(e) {
             e.preventDefault();
 
+            const currentUser = Auth.getCurrentUser();
+            if (!currentUser) {
+                showToast("You must be logged in to purchase tickets.", "error");
+                setTimeout(() => window.location.href = "login.html", 2000);
+                return;
+            }
+
             // Create ticket object from params
             const newTicket = {
+                id: 'tkt_' + Date.now(),
+                userId: currentUser.id,
+                eventId: Date.now(), // ideally passed from param, using timestamp for now if missing
                 title: urlParams.get('title') || 'Unknown Event',
                 date: urlParams.get('date'),
                 venue: urlParams.get('venue'),
-                price: price,
+                price: parseFloat(price || 0),
                 status: 'Active',
                 code: 'TKT-' + Math.random().toString(36).substr(2, 8).toUpperCase()
             };
 
-            // Save to LocalStorage
-            const myTickets = JSON.parse(localStorage.getItem("demoMyTickets") || "[]");
-            myTickets.push(newTicket);
-            localStorage.setItem("demoMyTickets", JSON.stringify(myTickets));
+            // Save to TicketDB
+            TicketDB.add(newTicket);
 
-            alert("Payment Successful! Ticket has been added to your My Tickets.");
-            window.location.href = "profile.html"; // Go to profile to see it
+            // Simulate loading
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin me-2"></i> Processing...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                showToast("Payment Successful! Your ticket is ready.", "success");
+                window.location.href = "profile.html";
+            }, 1000);
         }
 
-        // Theme Toggle Logic
-        const toggleBtn = document.getElementById('themeToggle');
-        const icon = toggleBtn.querySelector('i');
-
-        function loadTheme() {
-            const theme = localStorage.getItem('theme');
-            if (theme === 'dark') {
-                document.body.classList.add('dark-mode');
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-            }
-        }
-
-        function toggleTheme() {
-            document.body.classList.toggle('dark-mode');
-            const isDark = document.body.classList.contains('dark-mode');
-
-            if (isDark) {
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-                localStorage.setItem('theme', 'dark');
-            } else {
-                icon.classList.remove('fa-sun');
-                icon.classList.add('fa-moon');
-                localStorage.setItem('theme', 'light');
-            }
-        }
-
-        loadTheme();
+        // Theme
     </script>
 </body>
 

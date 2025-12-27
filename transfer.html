@@ -1,294 +1,206 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Transfer Ticket - Pasla Ticket System</title>
+    <title>Transfer Ticket - Pasla</title>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap CSS -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/1055/1055666.png">
+
+    <link href="assets/css/style.css" rel="stylesheet">
     <style>
-        :root {
-            --primary: #6D28D9;
-            --secondary: #EC4899;
-            --dark: #1F2937;
-        }
-
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background-color: #f3f4f6;
-        }
-
-        .navbar {
-            background: linear-gradient(135deg, var(--primary), #4C1D95);
-        }
-
-        /* Ticket Visualization */
-        .ticket-card {
-            background: white;
-            border-radius: 16px;
+        .ticket-preview {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #f8fafc;
+            border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
             position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
 
-        .ticket-header {
-            background: url('https://images.unsplash.com/photo-1459749411177-2e29098bdaa5?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3') center/cover;
-            height: 150px;
-            position: relative;
-        }
-
-        .ticket-header::after {
+        .ticket-preview::before,
+        .ticket-preview::after {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.7));
-        }
-
-        .ticket-title {
-            position: absolute;
-            bottom: 15px;
-            left: 20px;
-            color: white;
+            top: 72%;
+            width: 30px;
+            height: 30px;
+            background: var(--glass-bg);
+            /* Should match the parent container really, but close enough */
+            border-radius: 50%;
             z-index: 2;
         }
 
-        .ticket-body {
-            padding: 20px;
-            border-top: 2px dashed #e5e7eb;
-            position: relative;
+        .ticket-preview::before {
+            left: -15px;
         }
 
-        .ticket-body::before,
-        .ticket-body::after {
-            content: '';
-            position: absolute;
-            top: -10px;
-            width: 20px;
-            height: 20px;
-            background-color: #f3f4f6;
-            border-radius: 50%;
+        .ticket-preview::after {
+            right: -15px;
         }
 
-        .ticket-body::before {
-            left: -10px;
+        .ticket-visual {
+            border-bottom: 2px dashed rgba(255, 255, 255, 0.2);
         }
 
-        .ticket-body::after {
-            right: -10px;
+        .qr-placeholder {
+            width: 120px;
+            height: 120px;
+            background: white;
+            padding: 10px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .info-label {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #6b7280;
-            font-weight: 600;
-        }
-
-        .info-value {
-            font-size: 1.1rem;
-            color: var(--dark);
-            font-weight: 500;
-        }
-
-        /* Form Styling */
-        .transfer-form-card {
-            border: none;
-            border-radius: 16px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-        }
-
-        .form-control {
-            border-radius: 8px;
-            padding: 12px;
-            border: 1px solid #e5e7eb;
-        }
-
-        .form-control:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.1);
-        }
-
-        /* Dark Mode Styles */
-        body.dark-mode {
-            background-color: #121212;
-            color: #e0e0e0;
-        }
-
-        body.dark-mode .ticket-card,
-        body.dark-mode .transfer-form-card {
-            background-color: #1e1e1e;
-            color: #e0e0e0;
-        }
-
-        body.dark-mode .ticket-body::before,
-        body.dark-mode .ticket-body::after {
-            background-color: #121212;
-        }
-
-        body.dark-mode .info-value {
-            color: #e0e0e0;
-        }
-
-        body.dark-mode .text-muted {
-            color: #b0b0b0 !important;
-        }
-
-        body.dark-mode .input-group-text {
-            background-color: #2d2d2d !important;
-            border-color: #444;
-        }
-
-        body.dark-mode .form-control {
-            background-color: #2d2d2d;
-            border-color: #444;
-            color: #e0e0e0;
-        }
-
-        body.dark-mode .bg-light {
-            background-color: #2d2d2d !important;
-            border-color: #444 !important;
-        }
-
-        body.dark-mode .btn-light {
-            background-color: #2d2d2d;
-            color: #e0e0e0;
-            border-color: #444;
+        .qr-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
     </style>
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark mb-5">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index_logged_in.html"><i class="fa-solid fa-ticket"></i> Pasla</a>
-            <div class="collapse navbar-collapse">
+            <a class="navbar-brand fw-bold fs-4" href="index_logged_in.html">
+                <i class="fa-solid fa-ticket me-2"></i>Pasla
+            </a>
+            <div class="collapse navbar-collapse" id="navMain">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item"><a class="nav-link" href="index_logged_in.html">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">My Tickets</a></li>
                 </ul>
                 <ul class="navbar-nav ms-auto align-items-center">
-                    <li class="nav-item">
+                    <li class="nav-item me-3">
                         <button class="btn btn-link nav-link" id="themeToggle" onclick="toggleTheme()">
                             <i class="fa-solid fa-moon"></i>
                         </button>
                     </li>
-                    <li class="nav-item"><a class="nav-link" href="profile.html"><i class="fa-solid fa-user"></i> My
-                            Profile</a></li>
-                    <li class="nav-item"><a class="nav-link" href="notifications.html"><i
-                                class="fa-solid fa-bell"></i></a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.html">Logout</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html"><i class="fa-solid fa-user me-1"></i>
+                            My Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Logout</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <div class="container">
-        <div class="row g-5 justify-content-center">
-            <!-- Left Side: Ticket Preview -->
+    <div class="container py-5">
+        <div class="row g-5 justify-content-center align-items-stretch">
+
+            <!-- Ticket Preview -->
             <div class="col-md-5">
-                <h4 class="mb-3 text-muted">Ticket to Transfer</h4>
-                <div class="ticket-card">
-                    <div class="ticket-header">
-                        <div class="ticket-title">
-                            <h3 id="ticketTitle" class="fw-bold m-0">Rock Concert Ankara</h3>
-                            <small><i class="fa-solid fa-user-tie"></i> Organizer: Pasla Events Team</small>
+                <h4 class="mb-3 text-muted-custom fw-bold">Ticket Summary</h4>
+                <div class="glass-card ticket-preview p-0 d-flex flex-column">
+                    <div class="p-4 ticket-visual">
+                        <div class="ticket-visual-overlay">
+                        </div>
+                        <div class="ticket-visual-content">
+                            <h3 id="ticketTitle" class="fw-bold mb-0">Event Title</h3>
+                            <small class="opacity-75"><i class="fa-solid fa-user-shield me-1"></i> Verified
+                                Event</small>
                         </div>
                     </div>
-                    <div class="ticket-body">
-                        <div class="row mb-3">
+
+                    <div class="p-4 flex-grow-1">
+                        <div class="row mb-4">
                             <div class="col-6">
-                                <div class="info-label">Date</div>
-                                <div id="ticketDate" class="info-value">10 Dec '25</div>
+                                <label class="text-uppercase small fw-bold text-muted-custom">Date</label>
+                                <div id="ticketDate" class="fs-5 fw-bold">--</div>
                             </div>
                             <div class="col-6 text-end">
-                                <div class="info-label">Time</div>
-                                <div class="info-value">--:--</div>
+                                <label class="text-uppercase small fw-bold text-muted-custom">Time</label>
+                                <div class="fs-5 fw-bold">20:00</div>
                             </div>
                         </div>
-                        <div class="row mb-3">
-                            <div class="col-12">
-                                <div class="info-label">Venue</div>
-                                <div id="ticketVenue" class="info-value">Ankara Arena, Main Hall</div>
-                            </div>
+
+                        <div class="mb-4">
+                            <label class="text-uppercase small fw-bold text-muted-custom">Venue</label>
+                            <div id="ticketVenue" class="fs-5">--</div>
                         </div>
-                        <div class="row align-items-center">
-                            <div class="col-6">
-                                <div class="info-label">Original Price</div>
-                                <div id="ticketPrice" class="info-value text-success">₺150.00</div>
+
+                        <div class="d-flex justify-content-between align-items-center pt-3 border-top-custom">
+                            <div>
+                                <label class="text-uppercase small fw-bold text-muted-custom">Total Price</label>
+                                <div id="ticketPrice" class="h3 fw-bold text-accent mb-0">₺0.00</div>
                             </div>
-                            <div class="col-6 text-end">
-                                <span class="badge bg-primary px-3 py-2 rounded-pill">Category: Music</span>
-                            </div>
+                            <span class="badge rounded-pill bg-light text-dark border px-3 py-2">General
+                                Admission</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Right Side: Transfer Form -->
+            <!-- Transfer Form -->
             <div class="col-md-6">
-                <h4 class="mb-3 text-muted">Transfer Details</h4>
-                <div class="card transfer-form-card p-4">
+                <h4 class="mb-3 text-muted-custom fw-bold">Transfer Details</h4>
+                <div class="glass-card">
                     <form onsubmit="processTransfer(event)">
 
-                        <!-- Sender (Organizer) Info -->
-                        <div class="mb-4 p-3 bg-light rounded-3 border">
-                            <label class="info-label mb-2"><i class="fa-solid fa-user-check"></i> From
-                                (Seller/Organizer)</label>
-                            <div class="d-flex align-items-center">
-                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
-                                    style="width: 40px; height: 40px;">
-                                    <i class="fa-solid fa-user-tie"></i>
-                                </div>
-                                <div>
-                                    <h6 class="mb-0 fw-bold">Pasla Events Team</h6>
-                                    <small class="text-muted">Verified Organizer</small>
-                                </div>
+                        <!-- Sender Info -->
+                        <div class="sender-info d-flex align-items-center mb-4 p-3 rounded-3">
+                            <div
+                                class="sender-icon bg-white text-primary rounded-circle d-flex align-items-center justify-content-center me-3">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                            <div>
+                                <small class="text-uppercase fw-bold text-primary">From (Organizer)</small>
+                                <h6 class="mb-0 fw-bold">Pasla Events Team</h6>
                             </div>
                         </div>
 
-                        <!-- Recipient Input -->
                         <div class="mb-4">
-                            <label class="form-label fw-bold">To (Recipient Username or Email)</label>
+                            <label class="form-label fw-bold">Recipient Email</label>
                             <div class="input-group">
-                                <span class="input-group-text bg-white"><i
-                                        class="fa-solid fa-user text-primary"></i></span>
-                                <input type="text" class="form-control" required placeholder="e.g. ahmet@example.com" />
+                                <span class="input-group-text input-group-text-custom">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </span>
+                                <input type="email" class="form-control input-no-border-left" required
+                                    placeholder="recipient@example.com">
                             </div>
-                            <div class="form-text">The recipient will receive an email notification.</div>
+                            <div class="form-text text-muted-custom">They will receive an email to claim this ticket.
+                            </div>
                         </div>
 
                         <div class="mb-4">
                             <label class="form-label fw-bold">Message (Optional)</label>
-                            <textarea class="form-control" rows="3"
-                                placeholder="Add a note for the recipient..."></textarea>
+                            <textarea class="form-control" rows="3" placeholder="Add a personal note..."></textarea>
                         </div>
 
-                        <!-- Fee Summary -->
-                        <div class="d-flex justify-content-between align-items-center mb-4 p-3 rounded-3"
-                            style="background-color: #fff1f2; color: #be123c;">
-                            <span><i class="fa-solid fa-receipt me-2"></i> Transfer Fee</span>
+                        <!-- Fee Notice -->
+                        <div class="fee-notice d-flex justify-content-between align-items-center mb-4 p-3 rounded-3">
+                            <span><i class="fa-solid fa-receipt me-2"></i> Processing Fee</span>
                             <span class="fw-bold">₺5.00</span>
                         </div>
 
                         <div class="d-grid gap-2">
-                            <button type="submit" class="btn btn-warning btn-lg fw-bold text-white"
-                                style="background: linear-gradient(135deg, #F59E0B, #D97706); border:none;">
-                                <i class="fa-solid fa-share-from-square me-2"></i> Complete Transfer
+                            <button type="submit" class="btn btn-glow btn-lg rounded-pill fw-bold py-3">
+                                <i class="fa-solid fa-arrow-right me-2"></i> Continue to Payment
                             </button>
-                            <a href="details.html" class="btn btn-light btn-lg text-muted">Cancel</a>
+                            <a href="details.html" class="btn btn-link text-muted-custom">Cancel Transaction</a>
                         </div>
                     </form>
                 </div>
             </div>
+
         </div>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
     <script>
-        // Load params for Ticket Preview
+        // Parse URL Parameters
         const urlParams = new URLSearchParams(window.location.search);
         const title = urlParams.get('title');
         const date = urlParams.get('date');
@@ -300,46 +212,17 @@
         if (price) document.getElementById('ticketPrice').textContent = "₺" + parseFloat(price).toFixed(2);
         if (date) {
             const d = new Date(date);
-            document.getElementById('ticketDate').textContent = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: '2-digit' });
+            document.getElementById('ticketDate').textContent = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
         }
 
         function processTransfer(e) {
             e.preventDefault();
-            // Redirect to Payment Page with the same event details
-            // We just append the current query string to the payment URL
+            // Redirect to Payment Page details
             const currentParams = window.location.search;
             window.location.href = "payment.html" + currentParams;
         }
 
-        // Theme Toggle Logic
-        const toggleBtn = document.getElementById('themeToggle');
-        const icon = toggleBtn.querySelector('i');
-
-        function loadTheme() {
-            const theme = localStorage.getItem('theme');
-            if (theme === 'dark') {
-                document.body.classList.add('dark-mode');
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-            }
-        }
-
-        function toggleTheme() {
-            document.body.classList.toggle('dark-mode');
-            const isDark = document.body.classList.contains('dark-mode');
-
-            if (isDark) {
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-                localStorage.setItem('theme', 'dark');
-            } else {
-                icon.classList.remove('fa-sun');
-                icon.classList.add('fa-moon');
-                localStorage.setItem('theme', 'light');
-            }
-        }
-
-        loadTheme();
+        // Theme
     </script>
 </body>
 

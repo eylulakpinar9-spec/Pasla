@@ -1,261 +1,167 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home Page - Pasla Ticket System</title>
+    <title>Home - Pasla Ticket System</title>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <!-- Bootstrap CSS -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #6D28D9;
-            --secondary: #EC4899;
-        }
+    <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/1055/1055666.png">
 
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background-color: #f8f9fa;
-            color: #212529;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        .navbar {
-            background: linear-gradient(135deg, var(--primary), #4C1D95);
-        }
-
-        .btn-primary {
-            background-color: var(--primary);
-            border-color: var(--primary);
-        }
-
-        .card {
-            border: none;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: transform 0.2s, background-color 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-        }
-
-        /* Dark Mode Styles */
-        body.dark-mode {
-            background-color: #121212;
-            color: #e0e0e0;
-        }
-
-        body.dark-mode .card {
-            background-color: #1e1e1e;
-            color: #e0e0e0;
-        }
-
-        body.dark-mode .text-muted {
-            color: #b0b0b0 !important;
-        }
-
-        body.dark-mode .form-control {
-            background-color: #2d2d2d;
-            border-color: #444;
-            color: #e0e0e0;
-        }
-    </style>
+    <link href="assets/css/style.css" rel="stylesheet">
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html"><i class="fa-solid fa-ticket"></i> Pasla</a>
+            <a class="navbar-brand fw-bold fs-4" href="index.html">
+                <i class="fa-solid fa-ticket me-2"></i>Pasla
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
-                <span class="navbar-toggler-icon"></span>
+                <span class="navbar-toggler-icon" style="filter: invert(0.5);"></span>
             </button>
             <div class="collapse navbar-collapse" id="navMain">
                 <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link" href="index.html">Events</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">My Tickets</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#"
+                            onclick="alert('About Us section is under construction.')">About Us</a></li>
                 </ul>
                 <ul class="navbar-nav ms-auto align-items-center">
-                    <li class="nav-item">
+                    <li class="nav-item me-3">
                         <button class="btn btn-link nav-link" id="themeToggle" onclick="toggleTheme()">
                             <i class="fa-solid fa-moon"></i>
                         </button>
                     </li>
                     <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
-                    <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+                    <li class="nav-item ms-2"><a class="btn btn-glow rounded-pill px-4 fw-bold"
+                            href="register.html">Register</a></li>
                 </ul>
             </div>
         </div>
     </nav>
-    <div class="container body-content">
 
-        <!-- Statistics Section -->
-        <div class="row mb-5 text-center">
+    <div class="container py-5">
+
+        <!-- Hero / Stats -->
+        <div class="row mb-5 text-center g-4">
+            <div class="col-12 mb-4">
+                <h1 class="display-4 fw-bold mb-3">Secure Ticket Transfer</h1>
+                <p class="lead text-muted-custom">Buy and sell tickets with confidence on Pasla's secure platform.</p>
+            </div>
+
             <div class="col-md-4">
-                <div class="card p-4">
-                    <h3 class="text-primary">150</h3>
-                    <span class="text-muted">Total Users</span>
+                <div class="glass-card h-100 d-flex flex-column justify-content-center">
+                    <div class="stat-number">150+</div>
+                    <span class="text-muted-custom fw-medium">Happy Users</span>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card p-4">
-                    <h3 class="text-success">42</h3>
-                    <span class="text-muted">Active Tickets</span>
+                <div class="glass-card h-100 d-flex flex-column justify-content-center">
+                    <div class="stat-number">42</div>
+                    <span class="text-muted-custom fw-medium">Active Tickets</span>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card p-4">
-                    <h3 class="text-info">12</h3>
-                    <span class="text-muted">Upcoming Events</span>
+                <div class="glass-card h-100 d-flex flex-column justify-content-center">
+                    <div class="stat-number">12</div>
+                    <span class="text-muted-custom fw-medium">Upcoming Events</span>
                 </div>
             </div>
         </div>
 
         <!-- Search & Events -->
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2>Upcoming Events</h2>
-
-            <!-- Organizer Button Demo -->
-            <div class="mb-3">
-                <a href="#" class="btn btn-success"><i class="fa-solid fa-plus"></i> Create New Event</a>
-            </div>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+            <h3 class="fw-bold m-0">Upcoming Events</h3>
 
             <form class="d-flex" action="index.html" method="get">
-                <input type="text" name="search" class="form-control me-2" placeholder="Search events...">
-                <button type="submit" class="btn btn-outline-primary">Search</button>
+                <div class="input-group">
+                    <input type="text" name="search" class="form-control" placeholder="Search events..."
+                        style="border-top-right-radius: 0; border-bottom-right-radius: 0;">
+                    <button type="submit" class="btn btn-primary"
+                        style="border-top-right-radius: 12px; border-bottom-right-radius: 12px;">Search</button>
+                </div>
             </form>
         </div>
 
-        <div class="row">
-            <!-- Demo Event 1 -->
-            <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold">Rock Concert Ankara</h5>
-                        <p class="card-text text-muted">
-                            <i class="fa-solid fa-calendar"></i> 10 Dec 2025 20:00<br>
-                            <i class="fa-solid fa-map-marker-alt"></i> Ankara Arena
-                        </p>
-                        <div class="d-flex justify-content-between align-items-center mt-3">
-                            <span class="h5 text-primary mb-0">$150.00</span>
-                            <a href="details.html" class="btn btn-sm text-white" style="background-color: #6D28D9;">View
-                                Details</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Demo Event 2 -->
-            <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold">Jazz Night</h5>
-                        <p class="card-text text-muted">
-                            <i class="fa-solid fa-calendar"></i> 30 Nov 2025 21:00<br>
-                            <i class="fa-solid fa-map-marker-alt"></i> Jazz Club Ankara
-                        </p>
-                        <div class="d-flex justify-content-between align-items-center mt-3">
-                            <span class="h5 text-primary mb-0">$80.00</span>
-                            <a href="#" class="btn btn-sm text-white" style="background-color: #6D28D9;">View
-                                Details</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Demo Event 3 -->
-            <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold">Tech Conference</h5>
-                        <p class="card-text text-muted">
-                            <i class="fa-solid fa-calendar"></i> 01 Mar 2026 09:00<br>
-                            <i class="fa-solid fa-map-marker-alt"></i> TEDU Main Hall
-                        </p>
-                        <div class="d-flex justify-content-between align-items-center mt-3">
-                            <span class="h5 text-primary mb-0">$200.00</span>
-                            <a href="#" class="btn btn-sm text-white" style="background-color: #6D28D9;">View
-                                Details</a>
-                        </div>
-                    </div>
+        <div class="row g-4" id="eventsContainer">
+            <!-- Events will be loaded here by main.js logic -->
+            <div class="col-12 text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
                 </div>
             </div>
         </div>
 
-        <hr />
-        <footer class="text-center text-muted">
-            <p>&copy; 2025 - Pasla Secure Ticket Transfer</p>
+        <footer class="mt-5 text-center text-muted-custom">
+            <small>&copy; 2025 Pasla Secure Ticket Transfer System</small>
         </footer>
     </div>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
     <script>
-        // Load events from LocalStorage
-        const events = JSON.parse(localStorage.getItem("demoEvents") || "[]");
-        const eventContainer = document.querySelector(".row:last-of-type"); // Selecting the row with events
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('eventsContainer');
+            // Use global EventDB from main.js
+            const events = EventDB.getAll();
 
-        // Helper to create dynamic detail links
-        function getDetailUrl(title, date, venue, price) {
-            const params = new URLSearchParams({
-                title: title,
-                date: date,
-                venue: venue,
-                price: price
-            });
-            return `details.html?${params.toString()}`;
-        }
+            if (events.length === 0) {
+                container.innerHTML = '<div class="col-12 text-center text-muted">No events found.</div>';
+                return;
+            }
 
-        events.forEach(evt => {
-            const detailUrl = getDetailUrl(evt.title, evt.date, evt.venue, evt.price);
-            const cardHtml = `
-            <div class="col-md-4 mb-4">
-                <div class="card h-100 border-success">
-                    <div class="card-body">
-                        <span class="badge bg-success mb-2">New</span>
-                        <h5 class="card-title fw-bold">${evt.title}</h5>
-                        <p class="card-text text-muted">
-                            <i class="fa-solid fa-calendar"></i> ${new Date(evt.date).toLocaleString()}<br>
-                            <i class="fa-solid fa-map-marker-alt"></i> ${evt.venue}
-                        </p>
-                        <div class="d-flex justify-content-between align-items-center mt-3">
-                            <span class="h5 text-primary mb-0">₺${parseFloat(evt.price).toFixed(2)}</span>
-                            <a href="${detailUrl}" class="btn btn-sm text-white" style="background-color: #6D28D9;">View Details</a>
+            container.innerHTML = events.map(evt => {
+                // Determine badge
+                let badge = '';
+                if (evt.verified) badge = '<i class="fa-solid fa-circle-check text-info" title="Verified Event"></i>';
+                // Mark new events (id is timestamp)
+                const isNew = (Date.now() - evt.id) < 86400000; // 24 hours
+                const newBadge = isNew ? '<span class="badge bg-success rounded-pill small ms-2">NEW</span>' : '';
+
+                const dateObj = new Date(evt.date);
+                const dateStr = dateObj.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+                const timeStr = dateObj.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+                return `
+                <div class="col-md-4">
+                    <div class="glass-card h-100 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="fw-bold mb-0 text-truncate" title="${evt.title}">${evt.title}</h5>
+                            <div>${badge} ${newBadge}</div>
+                        </div>
+                        
+                        <div class="mb-3 text-muted-custom flex-grow-1 small">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fa-solid fa-calendar text-accent me-2" style="width:20px"></i> 
+                                ${dateStr}, ${timeStr}
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fa-solid fa-map-marker-alt text-accent me-2" style="width:20px"></i> 
+                                ${evt.venue}
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <i class="fa-solid fa-tag text-accent me-2" style="width:20px"></i> 
+                                ${evt.category || 'General'}
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top-custom">
+                            <span class="h4 text-accent mb-0 fw-bold">₺${parseFloat(evt.price).toFixed(2)}</span>
+                            <a href="login.html" class="btn btn-sm btn-light rounded-pill px-3 fw-bold">Login to Buy</a>
                         </div>
                     </div>
                 </div>
-            </div>`;
-            // Insert after the existing static cards
-            eventContainer.insertAdjacentHTML('afterbegin', cardHtml);
+                `;
+            }).join('');
         });
-
-        // Theme Toggle Logic
-        const toggleBtn = document.getElementById('themeToggle');
-        const icon = toggleBtn.querySelector('i');
-
-        function loadTheme() {
-            const theme = localStorage.getItem('theme');
-            if (theme === 'dark') {
-                document.body.classList.add('dark-mode');
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-            }
-        }
-
-        function toggleTheme() {
-            document.body.classList.toggle('dark-mode');
-            const isDark = document.body.classList.contains('dark-mode');
-
-            if (isDark) {
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-                localStorage.setItem('theme', 'dark');
-            } else {
-                icon.classList.remove('fa-sun');
-                icon.classList.add('fa-moon');
-                localStorage.setItem('theme', 'light');
-            }
-        }
-
-        loadTheme();
     </script>
 </body>
 

@@ -3,6 +3,7 @@ using System.Linq;
 using System.Web.Mvc;
 using System.Web.Security;
 using Pasla.Models;
+using System.Data.Entity;
 
 namespace Pasla.Controllers
 {
@@ -21,10 +22,27 @@ namespace Pasla.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Login(string email, string password)
         {
-            var user = db.Users.FirstOrDefault(u => u.Email == email && u.PasswordHash == password);
+            // Note: In a real app, use hashed password comparison!
+            var user = db.Users.FirstOrDefault(u => u.Email == email && u.PasswordHash == password && u.IsActive);
+            
             if (user != null)
             {
                 FormsAuthentication.SetAuthCookie(user.Email, false);
+
+                // Audit Log
+                var log = new AuditLog 
+                {
+                    UserID = user.UserID,
+                    Action = "Login",
+                    TableName = "Users",
+                    RecordID = user.UserID,
+                    Details = "User logged in",
+                    IPAddress = Request.UserHostAddress,
+                    LogDate = DateTime.Now
+                };
+                db.AuditLogs.Add(log);
+                db.SaveChanges();
+
                 return RedirectToAction("Index", "Home");
             }
 
@@ -55,10 +73,26 @@ namespace Pasla.Controllers
                 Email = email,
                 PasswordHash = password, // In production, hash this!
                 Role = string.IsNullOrEmpty(role) ? "user" : role, // Default to user
-                RegistrationDate = DateTime.Now
+                RegistrationDate = DateTime.Now,
+                IsActive = true,
+                ProfileImageURL = "https://via.placeholder.com/150" // Default profile image
             };
 
             db.Users.Add(newUser);
+            db.SaveChanges();
+
+            // Audit Log
+            var log = new AuditLog 
+            {
+                UserID = newUser.UserID,
+                Action = "Register",
+                TableName = "Users",
+                RecordID = newUser.UserID,
+                Details = "New user registered",
+                IPAddress = Request.UserHostAddress,
+                LogDate = DateTime.Now
+            };
+            db.AuditLogs.Add(log);
             db.SaveChanges();
 
             // Auto login after register
@@ -69,6 +103,21 @@ namespace Pasla.Controllers
         // GET: Account/Logout
         public ActionResult Logout()
         {
+            // Optional: Log logout if we can identify user before signout
+            var email = User.Identity.Name;
+            var user = db.Users.FirstOrDefault(u => u.Email == email);
+            if(user != null) {
+                var log = new AuditLog {
+                    UserID = user.UserID,
+                    Action = "Logout",
+                    Details = "User logged out",
+                    LogDate = DateTime.Now,
+                    IPAddress = Request.UserHostAddress
+                };
+                db.AuditLogs.Add(log);
+                db.SaveChanges();
+            }
+
             FormsAuthentication.SignOut();
             return RedirectToAction("Index", "Home");
         }
@@ -78,7 +127,9 @@ namespace Pasla.Controllers
         public ActionResult Profile()
         {
             var userEmail = User.Identity.Name;
-            var user = db.Users.Include("Tickets").Include("Tickets.Event").FirstOrDefault(u => u.Email == userEmail);
+            // Include related data
+            var user = db.Users.Include(u => u.Tickets.Select(t => t.Event))
+                               .FirstOrDefault(u => u.Email == userEmail);
             return View(user);
         }
     }

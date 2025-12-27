@@ -24,42 +24,45 @@ CREATE TABLE Users (
     Name             NVARCHAR(100) NOT NULL,
     Email            NVARCHAR(255) NOT NULL UNIQUE,
     PasswordHash     NVARCHAR(255) NOT NULL,
-    Role             NVARCHAR(20)  NOT NULL
-        CHECK (Role IN ('admin','organizer','user')),
+    Role             NVARCHAR(20)  NOT NULL CHECK (Role IN ('admin','organizer','user')),
+    PhoneNumber      NVARCHAR(20)  NULL, -- New: Contact info
+    ProfileImageURL  NVARCHAR(500) NULL, -- New: Profile picture
+    IsActive         BIT           NOT NULL DEFAULT 1, -- New: Soft delete
     RegistrationDate DATETIME2     NOT NULL DEFAULT SYSDATETIME()
 );
 GO
 
--- 1.2 VENUES  (NEW TABLE)
+-- 1.2 VENUES
 CREATE TABLE Venues (
     VenueID        INT IDENTITY(1,1) PRIMARY KEY,
     VenueName      NVARCHAR(200) NOT NULL,
     City           NVARCHAR(100) NOT NULL,
     AddressLine    NVARCHAR(300) NULL,
     MaxCapacity    INT NOT NULL CHECK (MaxCapacity >= 0),
+    IsActive       BIT NOT NULL DEFAULT 1, -- New: Soft delete
     CreatedAt      DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
     LastModifiedAt DATETIME2 NOT NULL DEFAULT SYSDATETIME()
 );
 GO
 
--- 1.3 EVENTS  (Venue ile bağlı)
--- SoldTicketCount: derived attribute (trigger ile güncellenecek)
+-- 1.3 EVENTS
 CREATE TABLE Events (
     EventID         INT IDENTITY(1,1) PRIMARY KEY,
-    OrganizerUserID INT NOT NULL, -- organizer is a User
+    OrganizerUserID INT NOT NULL,
     VenueID         INT NOT NULL,
     Title           NVARCHAR(200) NOT NULL,
-    Description     NVARCHAR(MAX) NULL, -- Optional description
+    Description     NVARCHAR(MAX) NULL,
     Category        NVARCHAR(50)  NULL,
     EventDate       DATETIME2     NOT NULL,
     TicketCapacity  INT           NOT NULL CHECK (TicketCapacity >= 0),
     Price           DECIMAL(10,2) NOT NULL DEFAULT 0,
+    Status          NVARCHAR(20)  NOT NULL DEFAULT 'Published' CHECK (Status IN ('Draft','Published','Cancelled','Completed')), -- New: Event workflow
+    ImageURL        NVARCHAR(500) NULL, -- New: Event banner
+    IsActive        BIT           NOT NULL DEFAULT 1, -- New: Soft delete
     CreatedAt       DATETIME2     NOT NULL DEFAULT SYSDATETIME(),
     SoldTicketCount INT           NOT NULL DEFAULT 0,
-    CONSTRAINT FK_Events_OrganizerUser
-        FOREIGN KEY (OrganizerUserID) REFERENCES Users(UserID),
-    CONSTRAINT FK_Events_Venues
-        FOREIGN KEY (VenueID) REFERENCES Venues(VenueID)
+    CONSTRAINT FK_Events_OrganizerUser FOREIGN KEY (OrganizerUserID) REFERENCES Users(UserID),
+    CONSTRAINT FK_Events_Venues        FOREIGN KEY (VenueID) REFERENCES Venues(VenueID)
 );
 GO
 
@@ -67,61 +70,67 @@ GO
 CREATE TABLE Tickets (
     TicketID       INT IDENTITY(1,1) PRIMARY KEY,
     EventID        INT NOT NULL,
-    UserID         INT NOT NULL, -- current owner
+    UserID         INT NOT NULL,
     Code           NVARCHAR(50) NOT NULL UNIQUE,
-    Status         NVARCHAR(20) NOT NULL
-        CHECK (Status IN ('Active','PendingTransfer','Transferred','Canceled')),
-    LastModifiedAt DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
-    CONSTRAINT FK_Tickets_Events
-        FOREIGN KEY (EventID) REFERENCES Events(EventID),
-    CONSTRAINT FK_Tickets_Users
-        FOREIGN KEY (UserID) REFERENCES Users(UserID)
+    Status         NVARCHAR(20) NOT NULL CHECK (Status IN ('Active','PendingTransfer','Transferred','Canceled')),
+    IsActive       BIT          NOT NULL DEFAULT 1, -- New: Soft delete
+    LastModifiedAt DATETIME2    NOT NULL DEFAULT SYSDATETIME(),
+    CONSTRAINT FK_Tickets_Events FOREIGN KEY (EventID) REFERENCES Events(EventID),
+    CONSTRAINT FK_Tickets_Users  FOREIGN KEY (UserID) REFERENCES Users(UserID)
 );
 GO
 
--- 1.5 TRANSFERS  (User—<Transfer ilişkisi burada 2 FK ile)
+-- 1.5 TRANSFERS
 CREATE TABLE Transfers (
     TransferID   INT IDENTITY(1,1) PRIMARY KEY,
     TicketID     INT NOT NULL,
     SenderID     INT NOT NULL,
     ReceiverID   INT NOT NULL,
-    Status       NVARCHAR(20) NOT NULL
-        CHECK (Status IN ('Pending','Accepted','Rejected','Expired')),
+    Status       NVARCHAR(20) NOT NULL CHECK (Status IN ('Pending','Accepted','Rejected','Expired')),
     TransferDate DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
-    CONSTRAINT FK_Transfers_Tickets
-        FOREIGN KEY (TicketID) REFERENCES Tickets(TicketID),
-    CONSTRAINT FK_Transfers_Sender
-        FOREIGN KEY (SenderID) REFERENCES Users(UserID),
-    CONSTRAINT FK_Transfers_Receiver
-        FOREIGN KEY (ReceiverID) REFERENCES Users(UserID),
-    CONSTRAINT CK_Transfers_SenderReceiverDifferent
-        CHECK (SenderID <> ReceiverID)
+    CONSTRAINT FK_Transfers_Tickets         FOREIGN KEY (TicketID) REFERENCES Tickets(TicketID),
+    CONSTRAINT FK_Transfers_Sender          FOREIGN KEY (SenderID) REFERENCES Users(UserID),
+    CONSTRAINT FK_Transfers_Receiver        FOREIGN KEY (ReceiverID) REFERENCES Users(UserID),
+    CONSTRAINT CK_Transfers_SenderReceiver  CHECK (SenderID <> ReceiverID)
 );
 GO
 
--- 1.6 PAYMENTS  (User—<Payment ve Ticket—<Payment)
+-- 1.6 PAYMENTS
 CREATE TABLE Payments (
-    PaymentID   INT IDENTITY(1,1) PRIMARY KEY,
-    TicketID    INT NOT NULL,
-    UserID      INT NOT NULL, -- payer (initial buyer)
-    Amount      DECIMAL(10,2) NOT NULL CHECK (Amount >= 0),
-    PaymentDate DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
-    CONSTRAINT FK_Payments_Tickets
-        FOREIGN KEY (TicketID) REFERENCES Tickets(TicketID),
-    CONSTRAINT FK_Payments_Users
-        FOREIGN KEY (UserID) REFERENCES Users(UserID)
+    PaymentID     INT IDENTITY(1,1) PRIMARY KEY,
+    TicketID      INT NOT NULL,
+    UserID        INT NOT NULL,
+    Amount        DECIMAL(10,2) NOT NULL CHECK (Amount >= 0),
+    TransactionID NVARCHAR(100) NULL, -- New: Bank transaction ref
+    PaymentMethod NVARCHAR(50)  NOT NULL DEFAULT 'CreditCard', -- New: Method
+    PaymentDate   DATETIME2     NOT NULL DEFAULT SYSDATETIME(),
+    CONSTRAINT FK_Payments_Tickets FOREIGN KEY (TicketID) REFERENCES Tickets(TicketID),
+    CONSTRAINT FK_Payments_Users   FOREIGN KEY (UserID) REFERENCES Users(UserID)
 );
 GO
 
--- 1.7 NOTIFICATIONS (WEAK ENTITY - User'a bağımlı)
+-- 1.7 NOTIFICATIONS
 CREATE TABLE Notifications (
     NotificationID   INT IDENTITY(1,1) PRIMARY KEY,
     UserID           INT NOT NULL,
     Message          NVARCHAR(400) NOT NULL,
-    NotificationDate DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
-    IsRead           BIT NOT NULL DEFAULT 0,
-    CONSTRAINT FK_Notifications_Users
-        FOREIGN KEY (UserID) REFERENCES Users(UserID) ON DELETE CASCADE
+    NotificationDate DATETIME2     NOT NULL DEFAULT SYSDATETIME(),
+    IsRead           BIT           NOT NULL DEFAULT 0,
+    CONSTRAINT FK_Notifications_Users FOREIGN KEY (UserID) REFERENCES Users(UserID) ON DELETE CASCADE
+);
+GO
+
+-- 1.8 AUDIT LOGS (NEW TABLE)
+CREATE TABLE AuditLogs (
+    LogID        INT IDENTITY(1,1) PRIMARY KEY,
+    UserID       INT NULL, -- Nullable if system action
+    Action       NVARCHAR(100) NOT NULL, -- e.g., 'Login', 'UpdateEvent'
+    TableName    NVARCHAR(100) NULL,
+    RecordID     INT NULL, -- Affected record ID
+    Details      NVARCHAR(MAX) NULL, -- JSON or text details
+    IPAddress    NVARCHAR(50) NULL,
+    LogDate      DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
+    CONSTRAINT FK_AuditLogs_Users FOREIGN KEY (UserID) REFERENCES Users(UserID)
 );
 GO
 

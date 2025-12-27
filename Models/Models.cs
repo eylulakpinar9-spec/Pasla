@@ -29,6 +29,14 @@ namespace Pasla.Models
         [StringLength(20)]
         public string Role { get; set; } // 'admin','organizer','user'
 
+        [StringLength(20)]
+        public string PhoneNumber { get; set; }
+
+        [StringLength(500)]
+        public string ProfileImageURL { get; set; }
+
+        public bool IsActive { get; set; } = true;
+
         public DateTime RegistrationDate { get; set; } = DateTime.Now;
 
         // Navigation Properties
@@ -56,6 +64,8 @@ namespace Pasla.Models
 
         public int MaxCapacity { get; set; }
 
+        public bool IsActive { get; set; } = true;
+
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime LastModifiedAt { get; set; } = DateTime.Now;
 
@@ -78,6 +88,8 @@ namespace Pasla.Models
         [StringLength(200)]
         public string Title { get; set; }
 
+        public string Description { get; set; } // Optional description
+
         [StringLength(50)]
         public string Category { get; set; }
 
@@ -86,6 +98,15 @@ namespace Pasla.Models
         public int TicketCapacity { get; set; }
 
         public decimal Price { get; set; }
+        
+        [Required]
+        [StringLength(20)]
+        public string Status { get; set; } = "Published"; // 'Draft','Published','Cancelled','Completed'
+
+        [StringLength(500)]
+        public string ImageURL { get; set; }
+
+        public bool IsActive { get; set; } = true;
 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
@@ -119,6 +140,8 @@ namespace Pasla.Models
         [Required]
         [StringLength(20)]
         public string Status { get; set; } // 'Active','PendingTransfer','Transferred','Canceled'
+
+        public bool IsActive { get; set; } = true;
 
         public DateTime LastModifiedAt { get; set; } = DateTime.Now;
 
@@ -176,6 +199,13 @@ namespace Pasla.Models
 
         public decimal Amount { get; set; }
 
+        [StringLength(100)]
+        public string TransactionID { get; set; }
+
+        [Required]
+        [StringLength(50)]
+        public string PaymentMethod { get; set; } = "CreditCard";
+
         public DateTime PaymentDate { get; set; } = DateTime.Now;
 
         // Navigation Properties
@@ -208,6 +238,35 @@ namespace Pasla.Models
         public virtual User User { get; set; }
     }
 
+    // 1.8 AUDIT LOGS
+    [Table("AuditLogs")]
+    public class AuditLog
+    {
+        [Key]
+        public int LogID { get; set; }
+
+        public int? UserID { get; set; }
+
+        [Required]
+        [StringLength(100)]
+        public string Action { get; set; }
+
+        [StringLength(100)]
+        public string TableName { get; set; }
+
+        public int? RecordID { get; set; }
+
+        public string Details { get; set; }
+
+        [StringLength(50)]
+        public string IPAddress { get; set; }
+
+        public DateTime LogDate { get; set; } = DateTime.Now;
+
+        [ForeignKey("UserID")]
+        public virtual User User { get; set; }
+    }
+
     // DbContext
     public class PaslaDBEntities : DbContext
     {
@@ -222,5 +281,6 @@ namespace Pasla.Models
         public virtual DbSet<Transfer> Transfers { get; set; }
         public virtual DbSet<Payment> Payments { get; set; }
         public virtual DbSet<Notification> Notifications { get; set; }
+        public virtual DbSet<AuditLog> AuditLogs { get; set; }
     }
 }

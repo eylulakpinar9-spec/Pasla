@@ -1,62 +1,50 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Event Details - Rock Concert Ankara</title>
+    <title>Event Details - Pasla</title>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap CSS -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/1055/1055666.png">
+
+    <link href="assets/css/style.css" rel="stylesheet">
     <style>
-        :root {
-            --primary: #6D28D9;
-            --secondary: #EC4899;
-        }
-
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background-color: #f8f9fa;
-            color: #212529;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        .navbar {
-            background: linear-gradient(135deg, var(--primary), #4C1D95);
-        }
-
-        .btn-primary {
-            background-color: var(--primary);
-            border-color: var(--primary);
-        }
-
-        /* Dark Mode Styles */
-        body.dark-mode {
-            background-color: #121212;
-            color: #e0e0e0;
-        }
-
-        body.dark-mode .card {
-            background-color: #1e1e1e;
-            color: #e0e0e0;
-        }
-
-        body.dark-mode .text-muted {
-            color: #b0b0b0 !important;
+        .event-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background: rgba(139, 92, 246, 0.2);
+            color: var(--primary);
+            font-weight: 700;
+            border: 1px solid rgba(139, 92, 246, 0.3);
         }
     </style>
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index_logged_in.html"><i class="fa-solid fa-ticket"></i> Pasla</a>
-            <div class="collapse navbar-collapse">
+            <a class="navbar-brand fw-bold fs-4" href="index_logged_in.html" style="color: var(--primary) !important;">
+                <i class="fa-solid fa-ticket me-2"></i>Pasla
+            </a>
+            <div class="collapse navbar-collapse" id="navMain">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item"><a class="nav-link" href="index_logged_in.html">Events</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">My Tickets</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">My Tickets</a></li>
                 </ul>
                 <ul class="navbar-nav ms-auto align-items-center">
-                    <li class="nav-item">
+                    <li class="nav-item me-3">
                         <button class="btn btn-link nav-link" id="themeToggle" onclick="toggleTheme()">
                             <i class="fa-solid fa-moon"></i>
                         </button>
@@ -67,68 +55,71 @@
         </div>
     </nav>
 
-    <div class="container">
-        <div class="row justify-content-center mt-5">
-            <div class="col-md-8">
-                <div class="card shadow-lg">
-                    <div class="card-header bg-primary text-white">
-                        <h3 class="mb-0">Event Detail</h3>
-                    </div>
-                    <div class="card-body p-5">
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                                <label class="fw-bold text-muted">Event Name</label>
-                                <h4 id="eventTitle">Rock Concert Ankara</h4>
-                            </div>
-                            <div class="col-md-6 text-end">
-                                <label class="fw-bold text-muted">Quantity</label>
-                                <h4>450 / 500</h4>
-                            </div>
-                        </div>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="glass-card">
+                    <span class="event-badge">ON SALE</span>
 
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                                <label class="fw-bold text-muted">Category</label>
-                                <p class="fs-5">Music</p>
-                            </div>
-                            <div class="col-md-6 text-end">
-                                <label class="fw-bold text-muted">Price</label>
-                                <h3 id="eventPrice" class="text-success">₺150.00</h3>
+                    <h2 class="display-5 fw-bold mb-4" id="eventTitle">Rock Concert Ankara</h2>
+
+                    <div class="row mb-5">
+                        <div class="col-md-6 mb-4 mb-md-0">
+                            <label class="text-uppercase small fw-bold text-muted-custom mb-2">Date & Time</label>
+                            <div class="d-flex align-items-center">
+                                <i class="fa-solid fa-calendar-day fa-2x text-accent me-3"></i>
+                                <div>
+                                    <h5 class="mb-0 fw-bold" id="eventDateMain">10 Dec 2025</h5>
+                                    <small class="text-muted-custom" id="eventTimeMain">20:00</small>
+                                </div>
                             </div>
                         </div>
-
-                        <div class="mb-3">
-                            <label class="fw-bold text-muted">Location</label>
-                            <p class="fs-5"><i class="fa-solid fa-map-marker-alt text-danger"></i> <span
-                                    id="eventVenue">Ankara Arena, Ankara</span>
-                            </p>
-                        </div>
-
-                        <div class="mb-4">
-                            <label class="fw-bold text-muted">Date</label>
-                            <p class="fs-5"><i class="fa-solid fa-calendar-alt text-primary"></i> <span
-                                    id="eventDate">10 December 2025, 20:00</span></p>
-                        </div>
-
-                        <hr />
-
-                        <div class="d-flex justify-content-end">
-                            <!-- Link to Transfer Demo (Request by User) -->
-                            <a id="buyBtn" href="transfer.html" class="btn btn-primary btn-lg px-5">
-                                <i class="fa-solid fa-ticket"></i> Buy Ticket
-                            </a>
+                        <div class="col-md-6">
+                            <label class="text-uppercase small fw-bold text-muted-custom mb-2">Location</label>
+                            <div class="d-flex align-items-center">
+                                <i class="fa-solid fa-location-dot fa-2x text-accent me-3"></i>
+                                <div>
+                                    <h5 class="mb-0 fw-bold" id="eventVenue">Ankara Arena</h5>
+                                    <small class="text-muted-custom">Ankara, Turkey</small>
+                                </div>
+                            </div>
                         </div>
                     </div>
+
+                    <div class="p-4 rounded-4 mb-4" style="background: rgba(0,0,0,0.05);">
+                        <div class="d-flex justify-content-between align-items-center mb-0">
+                            <div>
+                                <label class="text-uppercase small fw-bold text-muted-custom">Ticket Price</label>
+                                <h3 class="fw-bold mb-0 text-accent" id="eventPrice">₺150.00</h3>
+                            </div>
+                            <div class="text-end">
+                                <label class="text-uppercase small fw-bold text-muted-custom">Category</label>
+                                <h5 class="mb-0">General Admission</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <a id="buyBtn" href="transfer.html" class="btn btn-glow btn-lg py-3 rounded-pill fw-bold">
+                            <i class="fa-solid fa-ticket me-2"></i> Buy Ticket Now
+                        </a>
+                        <a href="index_logged_in.html" class="btn btn-link text-muted-custom text-decoration-none">
+                            <i class="fa-solid fa-arrow-left me-1"></i> Back to Events
+                        </a>
+                    </div>
+
                 </div>
             </div>
         </div>
     </div>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
     <script>
         // Parse URL params
         const urlParams = new URLSearchParams(window.location.search);
         const title = urlParams.get('title');
-        const date = urlParams.get('date');
+        const dateStr = urlParams.get('date');
         const venue = urlParams.get('venue');
         const price = urlParams.get('price');
 
@@ -137,49 +128,26 @@
             document.title = title + " - Pasla";
         }
         if (venue) document.getElementById('eventVenue').textContent = venue;
-        if (date) document.getElementById('eventDate').textContent = new Date(date).toLocaleString();
         if (price) document.getElementById('eventPrice').textContent = "₺" + parseFloat(price).toFixed(2);
+
+        if (dateStr) {
+            const dateObj = new Date(dateStr);
+            document.getElementById('eventDateMain').textContent = dateObj.toLocaleDateString();
+            document.getElementById('eventTimeMain').textContent = dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
 
         // Pass params to Transfer page
         if (title || price) {
             const transferParams = new URLSearchParams({
                 title: title || 'Event',
                 price: price || '0',
-                date: date || '',
+                date: dateStr || '',
                 venue: venue || ''
             });
             document.getElementById('buyBtn').href = `transfer.html?${transferParams.toString()}`;
         }
 
-        // Theme Toggle Logic
-        const toggleBtn = document.getElementById('themeToggle');
-        const icon = toggleBtn.querySelector('i');
 
-        function loadTheme() {
-            const theme = localStorage.getItem('theme');
-            if (theme === 'dark') {
-                document.body.classList.add('dark-mode');
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-            }
-        }
-
-        function toggleTheme() {
-            document.body.classList.toggle('dark-mode');
-            const isDark = document.body.classList.contains('dark-mode');
-
-            if (isDark) {
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-                localStorage.setItem('theme', 'dark');
-            } else {
-                icon.classList.remove('fa-sun');
-                icon.classList.add('fa-moon');
-                localStorage.setItem('theme', 'light');
-            }
-        }
-
-        loadTheme();
     </script>
 </body>
 

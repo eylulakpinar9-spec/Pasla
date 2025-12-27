@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Web.Mvc;
 using Pasla.Models;
+using System.Data.Entity;
 
 namespace Pasla.Controllers
 {
@@ -12,7 +13,9 @@ namespace Pasla.Controllers
         // GET: Events/Details/5
         public ActionResult Details(int id)
         {
-            Event evt = db.Events.Include("Venue").Include("Organizer").FirstOrDefault(e => e.EventID == id);
+            // Filter by IsActive
+            Event evt = db.Events.Include(e => e.Venue).Include(e => e.Organizer)
+                                 .FirstOrDefault(e => e.EventID == id && e.IsActive);
             if (evt == null)
             {
                 return HttpNotFound();
@@ -24,7 +27,7 @@ namespace Pasla.Controllers
         [Authorize] // Requires Login
         public ActionResult Payment(int id)
         {
-            var evt = db.Events.Find(id);
+            var evt = db.Events.FirstOrDefault(e => e.EventID == id && e.IsActive);
             if (evt == null) return HttpNotFound();
             
             // Pass event to view for confirmation
@@ -37,7 +40,7 @@ namespace Pasla.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult ConfirmPurchase(int eventId)
         {
-            var evt = db.Events.Find(eventId);
+            var evt = db.Events.FirstOrDefault(e => e.EventID == eventId && e.IsActive);
             var userEmail = User.Identity.Name;
             var user = db.Users.FirstOrDefault(u => u.Email == userEmail);
 
@@ -50,6 +53,7 @@ namespace Pasla.Controllers
                     UserID = user.UserID,
                     Code = "TKT-" + Guid.NewGuid().ToString().Substring(0, 8).ToUpper(),
                     Status = "Active",
+                    IsActive = true,
                     LastModifiedAt = DateTime.Now
                 };
                 db.Tickets.Add(ticket);
@@ -61,7 +65,9 @@ namespace Pasla.Controllers
                     TicketID = ticket.TicketID,
                     UserID = user.UserID,
                     Amount = evt.Price, 
-                    PaymentDate = DateTime.Now
+                    PaymentDate = DateTime.Now,
+                    PaymentMethod = "CreditCard", // Default
+                    TransactionID = "TXN-" + Guid.NewGuid().ToString().ToUpper() // Simulated Bank Transaction ID
                 };
                 db.Payments.Add(payment);
 
@@ -75,8 +81,20 @@ namespace Pasla.Controllers
                 };
                 db.Notifications.Add(notif);
 
-                // Update SoldTicketCount (Trigger handles this but we can also do it here if trigger not relied on, 
-                // but schema says trigger handles it. Safe to leave to trigger or just rely on trigger.)
+                // Audit Log
+                var log = new AuditLog 
+                {
+                    UserID = user.UserID,
+                    Action = "TicketPurchase",
+                    TableName = "Tickets",
+                    RecordID = ticket.TicketID,
+                    Details = $"Purchased ticket {ticket.Code} for event {evt.Title}",
+                    IPAddress = Request.UserHostAddress,
+                    LogDate = DateTime.Now
+                };
+                db.AuditLogs.Add(log);
+
+                // Update SoldTicketCount (Trigger handles this but we can also do it here if trigger not relied on)
                 // db.SaveChanges will trigger the DB trigger.
 
                 db.SaveChanges();
@@ -97,7 +115,8 @@ namespace Pasla.Controllers
                 return RedirectToAction("Index", "Home");
             }
 
-            ViewBag.VenueID = new SelectList(db.Venues, "VenueID", "VenueName");
+            // Filter Venues by IsActive
+            ViewBag.VenueID = new SelectList(db.Venues.Where(v => v.IsActive), "VenueID", "VenueName");
             return View();
         }
 
@@ -120,14 +139,69 @@ namespace Pasla.Controllers
                 evt.OrganizerUserID = user.UserID;
                 evt.CreatedAt = DateTime.Now;
                 evt.SoldTicketCount = 0;
+                evt.IsActive = true;
+                evt.Status = "Published"; // Default status
                 
                 db.Events.Add(evt);
+                db.SaveChanges(); // Get EventID
+
+                // Audit Log
+                var log = new AuditLog 
+                {
+                    UserID = user.UserID,
+                    Action = "CreateEvent",
+                    TableName = "Events",
+                    RecordID = evt.EventID,
+                    Details = $"Created event: {evt.Title}",
+                    IPAddress = Request.UserHostAddress,
+                    LogDate = DateTime.Now
+                };
+                db.AuditLogs.Add(log);
                 db.SaveChanges();
+
                 return RedirectToAction("Index", "Home");
             }
 
-            ViewBag.VenueID = new SelectList(db.Venues, "VenueID", "VenueName", evt.VenueID);
+            ViewBag.VenueID = new SelectList(db.Venues.Where(v => v.IsActive), "VenueID", "VenueName", evt.VenueID);
             return View(evt);
+        }
+
+        // POST: Events/Delete/5
+        [HttpPost]
+        [Authorize]
+        [ValidateAntiForgeryToken]
+        public ActionResult Delete(int id)
+        {
+            var userEmail = User.Identity.Name;
+            var user = db.Users.FirstOrDefault(u => u.Email == userEmail);
+            var evt = db.Events.Find(id);
+
+            if (evt == null) return HttpNotFound();
+
+            // Only Organizer (owner) or Admin can delete
+            if (user != null && (user.UserID == evt.OrganizerUserID || user.Role == "admin"))
+            {
+                // Soft Delete
+                evt.IsActive = false;
+                evt.Status = "Cancelled";
+                
+                // Audit Log
+                var log = new AuditLog 
+                {
+                    UserID = user.UserID,
+                    Action = "DeleteEvent",
+                    TableName = "Events",
+                    RecordID = evt.EventID,
+                    Details = $"Soft deleted event: {evt.Title}",
+                    IPAddress = Request.UserHostAddress,
+                    LogDate = DateTime.Now
+                };
+                db.AuditLogs.Add(log);
+                
+                db.SaveChanges();
+            }
+
+            return RedirectToAction("Index", "Home");
         }
     }
 }

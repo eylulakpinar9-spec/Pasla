@@ -1,159 +1,108 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manage Venues - Pasla Ticket System</title>
+    <title>Manage Venues - Pasla</title>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap CSS -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #6D28D9;
-            --secondary: #EC4899;
-        }
+    <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/1055/1055666.png">
 
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background-color: #f8f9fa;
-            color: #212529;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        .navbar {
-            background: linear-gradient(135deg, var(--primary), #4C1D95);
-        }
-
-        .btn-primary {
-            background-color: var(--primary);
-            border-color: var(--primary);
-        }
-
-        /* Dark Mode Styles */
-        body.dark-mode {
-            background-color: #121212;
-            color: #e0e0e0;
-        }
-
-        body.dark-mode .card {
-            background-color: #1e1e1e;
-            color: #e0e0e0;
-        }
-
-        body.dark-mode .text-muted {
-            color: #b0b0b0 !important;
-        }
-
-        body.dark-mode .form-control,
-        body.dark-mode .form-select {
-            background-color: #2d2d2d;
-            border-color: #444;
-            color: #e0e0e0;
-        }
-
-        body.dark-mode .btn-secondary {
-            background-color: #444;
-            border-color: #555;
-            color: #e0e0e0;
-        }
-    </style>
+    <link href="assets/css/style.css" rel="stylesheet">
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index_logged_in.html"><i class="fa-solid fa-ticket"></i> Pasla</a>
-            <div class="collapse navbar-collapse">
+            <a class="navbar-brand fw-bold fs-4" href="index_logged_in.html" style="color: var(--primary) !important;">
+                <i class="fa-solid fa-ticket me-2"></i>Pasla
+            </a>
+            <div class="collapse navbar-collapse" id="navMain">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item"><a class="nav-link" href="index_logged_in.html">Events</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">My Tickets</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">My Tickets</a></li>
                 </ul>
                 <ul class="navbar-nav ms-auto align-items-center">
-                    <li class="nav-item">
+                    <li class="nav-item me-3">
                         <button class="btn btn-link nav-link" id="themeToggle" onclick="toggleTheme()">
                             <i class="fa-solid fa-moon"></i>
                         </button>
                     </li>
-                    <li class="nav-item"><a class="nav-link" href="profile.html"><i class="fa-solid fa-user"></i> My
-                            Profile</a></li>
-                    <li class="nav-item"><a class="nav-link" href="notifications.html"><i
-                                class="fa-solid fa-bell"></i></a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html"><i class="fa-solid fa-user me-1"></i>
+                            My Profile</a></li>
                     <li class="nav-item"><a class="nav-link" href="login.html">Logout</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <div class="container">
-        <div class="row justify-content-center mt-4">
+    <div class="container py-5">
+        <div class="row justify-content-center">
             <div class="col-md-6">
-                <div class="card shadow">
-                    <div class="card-body">
-                        <h3 class="card-title mb-4">Add New Venue</h3>
-
-                        <form action="index.html"> <!-- Redirects to index for demo -->
-                            <div class="mb-3">
-                                <label class="form-label">Venue Name</label>
-                                <input type="text" class="form-control" />
-                            </div>
-
-                            <div class="mb-3">
-                                <label class="form-label">City</label>
-                                <input type="text" class="form-control" />
-                            </div>
-
-                            <div class="mb-3">
-                                <label class="form-label">Address</label>
-                                <textarea class="form-control" rows="2"></textarea>
-                            </div>
-
-                            <div class="mb-3">
-                                <label class="form-label">Max Capacity</label>
-                                <input type="number" class="form-control" min="1" />
-                            </div>
-
-                            <div class="mt-4">
-                                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Save
-                                    Venue</button>
-                                <a href="index.html" class="btn btn-secondary ms-2">Cancel</a>
-                            </div>
-                        </form>
+                <div class="glass-card">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="rounded-circle bg-light p-3 me-3 text-secondary">
+                            <i class="fa-solid fa-map-location-dot fa-1x"></i>
+                        </div>
+                        <h3 class="mb-0 fw-bold">Add New Venue</h3>
                     </div>
+
+                    <form onsubmit="handleAddVenue(event)">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted-custom small text-uppercase">Venue Name</label>
+                            <input type="text" class="form-control" placeholder="e.g. Grand City Concert Hall"
+                                required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted-custom small text-uppercase">City</label>
+                            <input type="text" class="form-control" placeholder="e.g. Istanbul" required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted-custom small text-uppercase">Address</label>
+                            <textarea class="form-control" rows="2" placeholder="Start typing address..."></textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted-custom small text-uppercase">Max
+                                Capacity</label>
+                            <input type="number" class="form-control" min="1" placeholder="e.g. 5000" />
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-3 mt-4 pt-4 border-top"
+                            style="border-color: var(--glass-border) !important;">
+                            <a href="index_logged_in.html"
+                                class="btn btn-outline-secondary px-4 rounded-pill">Cancel</a>
+                            <button type="submit" class="btn btn-glow px-5 rounded-pill fw-bold">
+                                <i class="fa-solid fa-save me-2"></i> Save Venue
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
     </div>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
     <script>
-        // Theme Toggle Logic
-        const toggleBtn = document.getElementById('themeToggle');
-        const icon = toggleBtn.querySelector('i');
-
-        function loadTheme() {
-            const theme = localStorage.getItem('theme');
-            if (theme === 'dark') {
-                document.body.classList.add('dark-mode');
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-            }
+        function handleAddVenue(e) {
+            e.preventDefault();
+            // Upgrade alert to Toast
+            showToast('Venue Added Successfully!', 'success');
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000);
         }
-
-        function toggleTheme() {
-            document.body.classList.toggle('dark-mode');
-            const isDark = document.body.classList.contains('dark-mode');
-
-            if (isDark) {
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-                localStorage.setItem('theme', 'dark');
-            } else {
-                icon.classList.remove('fa-sun');
-                icon.classList.add('fa-moon');
-                localStorage.setItem('theme', 'light');
-            }
-        }
-
-        loadTheme();
     </script>
 </body>
 

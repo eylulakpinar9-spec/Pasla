@@ -1,130 +1,140 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notifications - Pasla Ticket System</title>
+    <title>Notifications - Pasla</title>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap CSS -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/1055/1055666.png">
+
+    <link href="assets/css/style.css" rel="stylesheet">
     <style>
-        :root {
-            --primary: #6D28D9;
-            --secondary: #EC4899;
+        .list-group-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 1.5rem;
+            color: var(--text-main);
+            transition: background 0.2s;
         }
 
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background-color: #f8f9fa;
-            color: #212529;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        .navbar {
-            background: linear-gradient(135deg, var(--primary), #4C1D95);
-        }
-
-        /* Dark Mode Styles */
-        body.dark-mode {
-            background-color: #121212;
-            color: #e0e0e0;
-        }
-
-        body.dark-mode .list-group-item {
-            background-color: #1e1e1e;
-            color: #e0e0e0;
-            border-color: #444;
-        }
-
-        body.dark-mode .list-group-item-light {
-            background-color: #2d2d2d;
-            color: #e0e0e0;
-        }
-
-        body.dark-mode .text-muted {
-            color: #b0b0b0 !important;
+        .list-group-item:hover {
+            background: rgba(255, 255, 255, 0.1);
         }
     </style>
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index_logged_in.html"><i class="fa-solid fa-ticket"></i> Pasla</a>
-            <div class="collapse navbar-collapse">
+            <a class="navbar-brand fw-bold fs-4" href="index_logged_in.html" style="color: var(--primary) !important;">
+                <i class="fa-solid fa-ticket me-2"></i>Pasla
+            </a>
+            <div class="collapse navbar-collapse" id="navMain">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item"><a class="nav-link" href="index_logged_in.html">Events</a></li>
                     <li class="nav-item"><a class="nav-link" href="#">My Tickets</a></li>
                 </ul>
                 <ul class="navbar-nav ms-auto align-items-center">
-                    <li class="nav-item">
+                    <li class="nav-item me-3">
                         <button class="btn btn-link nav-link" id="themeToggle" onclick="toggleTheme()">
                             <i class="fa-solid fa-moon"></i>
                         </button>
                     </li>
-                    <li class="nav-item"><a class="nav-link" href="profile.html"><i class="fa-solid fa-user"></i> My
-                            Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html"><i class="fa-solid fa-user me-1"></i>
+                            My Profile</a></li>
                     <li class="nav-item"><a class="nav-link active" href="notifications.html"><i
-                                class="fa-solid fa-bell"></i></a></li>
-                    <li class="nav-item"><a class="nav-link" href="login.html">Logout</a></li>
+                                class="fa-solid fa-bell text-accent"></i></a></li>
+                    <li class="nav-item ms-2"><a class="btn btn-outline-danger btn-sm rounded-pill px-3"
+                            href="index.html">Logout</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <div class="container">
-        <h2 class="mb-4">Notifications</h2>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-7">
+                <div class="glass-card">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="mb-0 fw-bold">Notifications</h3>
+                        <button class="btn btn-sm btn-outline-secondary rounded-pill px-3">Mark all as read</button>
+                    </div>
 
-        <div class="list-group">
-            <div
-                class="list-group-item list-group-item-action flex-column align-items-start list-group-item-light fw-bold">
-                <div class="d-flex w-100 justify-content-between">
-                    <h5 class="mb-1">Ticket Sold</h5>
-                    <small class="text-muted">Just now</small>
+                    <div class="notification-list">
+                        <!-- Item 1 -->
+                        <div class="notification-item">
+                            <div class="d-flex align-items-start">
+                                <div class="notification-icon bg-success text-white me-3">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="fw-bold mb-1">Ticket Sold</h6>
+                                        <small class="text-muted-custom">Just now</small>
+                                    </div>
+                                    <p class="mb-0 text-muted-custom small">Your ticket for <span
+                                            class="text-accent fw-bold">'Rock Concert Ankara'</span> has been
+                                        successfully transferred.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="notification-item">
+                            <div class="d-flex align-items-start">
+                                <div class="notification-icon bg-primary text-white me-3">
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="fw-bold mb-1">Welcome to Pasla!</h6>
+                                        <small class="text-muted-custom">2 hours ago</small>
+                                    </div>
+                                    <p class="mb-0 text-muted-custom small">Thanks for joining the secure ticket
+                                        transfer revolution. Start by exploring upcoming events.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="notification-item">
+                            <div class="d-flex align-items-start">
+                                <div class="notification-icon bg-info text-white me-3">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="fw-bold mb-1">System Update</h6>
+                                        <small class="text-muted-custom">Yesterday</small>
+                                    </div>
+                                    <p class="mb-0 text-muted-custom small">We've updated our privacy policy. Please
+                                        review the changes in your settings.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <a href="#" class="text-decoration-none text-muted-custom small">View older notifications</a>
+                    </div>
                 </div>
-                <p class="mb-1">Your ticket for 'Rock Concert Ankara' has been sold!</p>
-            </div>
-            <div class="list-group-item list-group-item-action flex-column align-items-start">
-                <div class="d-flex w-100 justify-content-between">
-                    <h5 class="mb-1">Welcome</h5>
-                    <small class="text-muted">2 hours ago</small>
-                </div>
-                <p class="mb-1">Welcome to Pasla Ticket System.</p>
             </div>
         </div>
     </div>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // Theme Toggle Logic
-        const toggleBtn = document.getElementById('themeToggle');
-        const icon = toggleBtn.querySelector('i');
-
-        function loadTheme() {
-            const theme = localStorage.getItem('theme');
-            if (theme === 'dark') {
-                document.body.classList.add('dark-mode');
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-            }
-        }
-
-        function toggleTheme() {
-            document.body.classList.toggle('dark-mode');
-            const isDark = document.body.classList.contains('dark-mode');
-
-            if (isDark) {
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-                localStorage.setItem('theme', 'dark');
-            } else {
-                icon.classList.remove('fa-sun');
-                icon.classList.add('fa-moon');
-                localStorage.setItem('theme', 'light');
-            }
-        }
-
-        loadTheme();
-    </script>
+    <script src="assets/js/main.js"></script>
 </body>
 
 </html>
